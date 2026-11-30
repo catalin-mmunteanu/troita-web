@@ -1,6 +1,8 @@
 export const SITE = {
   name: "Troița",
-  url: "https://www.troita.ro",
+  // The host Vercel serves; www.troita.ro redirects here. Canonicals, the
+  // sitemap and robots.txt are built from this, so it must match.
+  url: "https://troita.ro",
   tagline: "Calendarul ortodox, zi de zi",
   description:
     "Calendarul ortodox românesc: sfântul zilei, posturile și dezlegările, bisericile și troițele din toată țara. Aplicația Troița vine pe Google Play.",
