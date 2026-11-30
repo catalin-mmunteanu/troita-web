@@ -20,15 +20,37 @@ function whenText(f: NameFeast) {
   return formatLong({ y: 2026, m, d }, false);
 }
 
+/**
+ * The answer in the title. Search Console: name-day pages rank around 8 but
+ * few click, because the searches are questions ("cand e sfanta ecaterina",
+ * "sfantu catalin") and the old title did not answer them. Now it does:
+ * "Cătălina: 25 noiembrie, Sfânta Ecaterina". A feast that moves with
+ * Pascha is named instead of dated ("Florin: Duminica Floriilor"), so the
+ * title holds every year. The saint goes only while the whole title stays
+ * short enough for Google not to cut it.
+ */
+export function nameTitle(name: string, f: NameFeast): string {
+  if (!f.date) return `${name}: ${f.saint}`;
+  const full = `${name}: ${whenText(f)}, ${f.saint}`;
+  return full.length <= 58 ? full : `Ziua numelui ${name}: ${whenText(f)}`;
+}
+
 export async function generateMetadata({ params }: PageProps<"/zile-de-nume/[nume]">): Promise<Metadata> {
   const { nume } = await params;
   const e = getName(nume);
   if (!e) return {};
   const name = e.forms[0];
   const main = e.primary ?? e.feasts[0];
+  const who = e.forms.slice(0, 3).join(", ");
+  const more = e.feasts.length - 1;
   return pageMeta({
-    title: `Ziua numelui ${name}: când este onomastica`,
-    description: `${e.forms.join(", ")} își serbează onomastica ${main.date ? `pe ${whenText(main)}, ` : ""}de ${main.saint}${e.feasts.length > 1 ? `, și în încă ${e.feasts.length - 1} ${e.feasts.length === 2 ? "zi" : "zile"}` : ""}. Datele pe ${CALENDAR_YEARS[0]}–${CALENDAR_YEARS[CALENDAR_YEARS.length - 1]}.`,
+    title: nameTitle(name, main),
+    description:
+      (main.date
+        ? `${who} își serbează ziua numelui pe ${whenText(main)}, de ${main.saint}.`
+        : `${who} își serbează ziua numelui de ${main.saint}, a cărei dată se mută după Paști.`) +
+      (more > 0 ? ` Se mai sărbătorește în încă ${more === 1 ? "o zi" : `${more} zile`}.` : "") +
+      ` Data pe fiecare an, ${CALENDAR_YEARS[0]}–${CALENDAR_YEARS[CALENDAR_YEARS.length - 1]}.`,
     path: `/zile-de-nume/${e.slug}`,
   });
 }
