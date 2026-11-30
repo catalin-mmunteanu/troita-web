@@ -1,6 +1,6 @@
 # troita-web
 
-The website for **Troița**, the Romanian Orthodox calendar app: [www.troita.ro](https://www.troita.ro).
+The website for **Troița**, the Romanian Orthodox calendar app: [troita.ro](https://troita.ro).
 
 Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind 4 · deployed on Vercel. The whole site is in Romanian.
 
@@ -79,7 +79,7 @@ npm run build      # production build, what Vercel runs
 
 1. Push this folder to `github.com/catalin-mmunteanu/troita-web`.
 2. In Vercel: **Add New → Project → Import** the repo. The framework is detected as Next.js; no settings or environment variables are needed.
-3. **Settings → Domains**: add `www.troita.ro` and `troita.ro`. Make `www.troita.ro` the primary domain and let `troita.ro` redirect to it (Vercel offers this when you add the apex). At your registrar, set the DNS records Vercel shows: an `A` record for `troita.ro` and a `CNAME` for `www`.
+3. **Settings → Domains**: add `www.troita.ro` and `troita.ro`. Make `troita.ro` the primary domain and let `www.troita.ro` redirect to it, matching `SITE.url`. At your registrar, set the DNS records Vercel shows: an `A` record for `troita.ro` and a `CNAME` for `www`.
 4. **Analytics → Enable** (Web Analytics, cookieless; already wired in the code).
 
 Every push to `main` deploys to production; every other branch gets a preview URL.
@@ -87,5 +87,5 @@ Every push to `main` deploys to production; every other branch gets a preview UR
 ## Google Search Console
 
 1. Add a **Domain property** for `troita.ro` and verify it with the DNS TXT record GSC gives you. This covers www and non-www, http and https.
-2. **Sitemaps → Add** `https://www.troita.ro/sitemap.xml`.
+2. **Sitemaps → Add** `https://troita.ro/sitemap.xml`.
 3. Use **URL inspection** on `/`, `/azi` and `/posturi` and request indexing.

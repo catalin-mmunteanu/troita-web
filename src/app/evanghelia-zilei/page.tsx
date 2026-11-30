@@ -1,3 +1,4 @@
+import { NameDaysAhead } from "@/components/name-days-ahead";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
@@ -40,6 +41,7 @@ async function Today() {
           ))}
         </ul>
       </Section>
+      <NameDaysAhead from={today} relative />
     </>
   );
 }

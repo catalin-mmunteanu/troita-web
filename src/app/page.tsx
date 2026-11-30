@@ -1,3 +1,4 @@
+import { NameDaysAhead } from "@/components/name-days-ahead";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { AppNote, ButtonLink, StoreStatus } from "@/components/chrome";
@@ -18,6 +19,7 @@ export default async function Home() {
     <>
       <Hero today={today} />
       <Week today={today} />
+      <NameDaysAhead from={today} relative />
       <Tabs today={today} />
       <Colours />
       <Faq />

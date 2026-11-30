@@ -1,3 +1,4 @@
+import { NameDaysAhead } from "@/components/name-days-ahead";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -60,6 +61,7 @@ export default async function EvangheliaPeZi({ params }: PageProps<"/evanghelia-
           ) : <span />}
         </nav>
       </Section>
+      <NameDaysAhead from={date} days={3} />
       <AppNote>
         În aplicația Troița puteți primi Evanghelia zilei în fiecare dimineață. Aplicația pentru Android vine în
         curând pe Google Play.

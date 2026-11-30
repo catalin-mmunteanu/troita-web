@@ -1,4 +1,4 @@
-# CLAUDE.md — troita-web (www.troita.ro)
+# CLAUDE.md — troita-web (troita.ro)
 
 Read this first. It records decisions made with the owner; follow them unless
 the owner says otherwise in the current conversation.
