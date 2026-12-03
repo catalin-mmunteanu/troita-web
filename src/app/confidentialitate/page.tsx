@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { Breadcrumbs, PageHeader } from "@/components/chrome";
-import { SITE } from "@/lib/site";
+import { ADS, SITE } from "@/lib/site";
+
+// Where the consent choice can be changed, named only where it exists: the
+// footer link appears with AdSense, the app setting with AdMob.
+const places = [
+  ADS.client ? "pe site din „Preferințe cookie”, în subsol" : null,
+  ADS.inApp ? "în aplicație din setări" : null,
+].filter(Boolean);
+const changeWhere = places.length ? `: ${places.join(", și ")}` : "";
 
 export const metadata: Metadata = pageMeta({
   title: "Confidențialitate",
@@ -51,8 +59,8 @@ export default function Confidentialitate() {
           <p>
             Site-ul și aplicația pot afișa reclame prin Google (AdSense pe site, AdMob în aplicație). Reclamele
             personalizate apar doar dacă vă dați acordul, cerut la prima vizită sau la prima pornire, iar alegerea
-            se poate schimba oricând: pe site din „Preferințe cookie”, în subsol, și în aplicație din setări. Fără
-            acord, reclamele sunt nepersonalizate. Cum folosește Google aceste date explică{" "}
+            se poate schimba oricând{changeWhere}. Fără acord, reclamele sunt nepersonalizate. Cum folosește Google
+            aceste date explică{" "}
             <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">
               pagina Google despre site-urile și aplicațiile partenere
             </a>
