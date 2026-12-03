@@ -7,7 +7,7 @@ import { Faq } from "@/components/faq";
 import { Section } from "@/components/section";
 import { CALENDAR_YEARS } from "@/lib/calendar";
 import { formatLong, formatWithWeekday, monthSlug, type Ymd } from "@/lib/dates";
-import { feastDateIn, getName, NAME_DAYS_SOURCES, NAMES, nameSlug, type NameFeast } from "@/lib/name-days";
+import { feastDateIn, getName, NAMES, nameSlug, type NameFeast } from "@/lib/name-days";
 
 export function generateStaticParams() {
   return NAMES.map((n) => ({ nume: n.slug }));
@@ -122,17 +122,6 @@ export default async function NamePage({ params }: PageProps<"/zile-de-nume/[num
                   ))}
                 </p>
               )}
-              <p className="mt-2 text-[14px] text-umber">
-                Sursa:{" "}
-                {f.sourceUrl ? (
-                  <a href={f.sourceUrl} className="underline underline-offset-4 hover:text-red" rel="noopener">
-                    {NAME_DAYS_SOURCES[f.source]}
-                  </a>
-                ) : (
-                  NAME_DAYS_SOURCES[f.source]
-                )}
-                .
-              </p>
             </div>
           ))}
         </div>
