@@ -2,8 +2,9 @@
 // pages are new or changed, so they crawl them now instead of whenever they
 // next read the sitemap. Google does not use IndexNow.
 //
-//   node scripts/indexnow.mjs all     every URL in the live sitemap (after a deploy)
-//   node scripts/indexnow.mjs daily   the pages that change every day
+// Run by hand, when wanted (nothing runs it automatically):
+//   npm run indexnow -- all       every URL in the live sitemap (after a big deploy)
+//   npm run indexnow -- daily     the pages that change every day
 //   add --dry-run to print the list without sending it
 //
 // The key is public by design: IndexNow checks that the site serves it at
