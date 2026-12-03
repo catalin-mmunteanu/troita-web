@@ -6,7 +6,9 @@ import { AppNote, Breadcrumbs, PageHeader } from "@/components/chrome";
 import { Faq } from "@/components/faq";
 import { Section } from "@/components/section";
 import { CALENDAR_YEARS } from "@/lib/calendar";
+import { PageJsonLd } from "@/components/page-json-ld";
 import { formatLong, formatWithWeekday, monthSlug, type Ymd } from "@/lib/dates";
+import { originSentence } from "@/lib/name-origins";
 import { feastDateIn, getName, NAMES, nameSlug, type NameFeast } from "@/lib/name-days";
 
 export function generateStaticParams() {
@@ -75,19 +77,60 @@ export default async function NamePage({ params }: PageProps<"/zile-de-nume/[num
           .filter((f) => f !== main)
           .map((f) =>
             f.date
-              ? `pe ${whenText(f)} (${f.saint})`
+              ? `pe ${whenText(f)}, de ${f.saint}`
               : `în ${f.saint} (în ${thisYear}: ${formatLong(feastDateIn(f, thisYear), false)})`,
           )
           .join(" și ")}.`
       : "");
+  const origin = originSentence(name, main.saint, [...main.m, ...main.f]);
+  const nextYear = CALENDAR_YEARS[1];
+  const sameDay = others(main);
+  const faq = [
+    { q: `Când este ziua numelui ${name}?`, a: answer },
+    {
+      q: `De ce sfânt își serbează ${name} onomastica?`,
+      a:
+        `${name} își serbează onomastica de ${main.saint}.` +
+        (origin ? ` ${origin}` : "") +
+        (e.feasts.length > 1
+          ? ` Unii o serbează și de ${e.feasts
+              .filter((f) => f !== main)
+              .map((f) => f.saint)
+              .join(", ")}.`
+          : ""),
+    },
+    {
+      q: `În ce zi a săptămânii cade ziua numelui ${name}?`,
+      a:
+        `În ${thisYear}, ziua numelui ${name} cade ${formatWithWeekday(feastDateIn(main, thisYear))}` +
+        (nextYear ? `, iar în ${nextYear} cade ${formatWithWeekday(feastDateIn(main, nextYear))}.` : "."),
+    },
+    ...(sameDay.length > 0
+      ? [
+          {
+            q: `Ce alte nume se serbează în aceeași zi cu ${name}?`,
+            a: `${main.date ? `Pe ${whenText(main)}` : `În ${main.saint}`} își mai serbează ziua numelui ${sameDay.slice(0, 12).join(", ")}${sameDay.length > 12 ? " și alții" : ""}.`,
+          },
+        ]
+      : []),
+  ];
 
   return (
     <>
       <Breadcrumbs items={[{ href: "/", label: "Acasă" }, { href: "/zile-de-nume", label: "Zile de nume" }, { label: name }]} />
       <PageHeader eyebrow="Zile de nume" title={`Ziua numelui ${e.forms.join(" / ")}`}>
         {answer}
+        {origin && <span className="mt-3 block">{origin}</span>}
         {e.note && <span className="mt-3 block">{e.note}</span>}
       </PageHeader>
+      <PageJsonLd
+        path={`/zile-de-nume/${e.slug}`}
+        name={`Ziua numelui ${e.forms.join(" / ")}`}
+        description={answer}
+        // A plain Thing, not an Event: Google checks Event items for a place
+        // and tickets and would list these pages as invalid events.
+        about={{ "@type": "Thing", name: main.saint }}
+      />
 
       <Section id="ani" eyebrow="Pe ani" title="Când cade, an de an" rope={false}>
         <div className="space-y-8">
@@ -128,15 +171,7 @@ export default async function NamePage({ params }: PageProps<"/zile-de-nume/[num
       </Section>
 
       <Section id="intrebari" eyebrow="Pe scurt" title="Întrebări frecvente">
-        <Faq
-          items={[
-            { q: `Când este ziua numelui ${name}?`, a: answer },
-            {
-              q: `De ce sfânt își serbează ${name} onomastica?`,
-              a: `${e.feasts.map((f) => f.saint).join(", ")}.`,
-            },
-          ]}
-        />
+        <Faq items={faq} />
         <p className="mt-6 text-[16px]">
           <Link href="/zile-de-nume" className="text-red underline underline-offset-4">Toate zilele de nume</Link>
         </p>

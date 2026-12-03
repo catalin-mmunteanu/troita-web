@@ -10,7 +10,7 @@
  */
 import bible from "../../data/biblia-nt.json";
 import data from "../../data/lecturi.json";
-import { iso, type Ymd } from "./dates";
+import { capitalize, formatWithWeekday, iso, type Ymd } from "./dates";
 
 type Range = [string, number, number, number, number];
 type RawDay = { ap?: Range[]; apCite?: string; ev?: Range[]; evCite?: string; title?: string; none?: string };
@@ -67,3 +67,26 @@ export function textOf(pericope: Range[]): Verse[] {
 
 /** Every date with an entry, for static pages and the sitemap. */
 export const LECTURI_DATES = Object.keys(DAYS);
+
+/**
+ * The answer, in one sentence, for the top of a page and its description:
+ * "Duminică, 29 noiembrie 2026 (Duminica a XXX-a după Rusalii): Evanghelia de
+ * la Luca 18, 18-27; Apostolul din Coloseni 3, 12-16." Searches are questions
+ * ("ce evanghelie e azi"), so the page says it before anything else.
+ */
+export function lecturaAnswer(date: Ymd, l: Lectura): string {
+  const day = capitalize(formatWithWeekday(date, true)) + (l.title ? ` (${l.title})` : "");
+  if (l.none || !l.evanghelieCite) return `${day}: ${l.none ?? "zi fără Liturghie"}.`;
+  return `${day}: Evanghelia de la ${l.evanghelieCite}` + (l.apostolCite ? `; Apostolul din ${l.apostolCite}.` : ".");
+}
+
+/**
+ * "Luca 18, 35-43", or "zi fără Liturghie": what goes after the date in a
+ * title. A reading in several pieces (Joia Mare has five) keeps only the first,
+ * so the title stays short enough for Google not to cut it.
+ */
+export function lecturaShort(l: Lectura): string {
+  if (l.none || !l.evanghelieCite) return "zi fără Liturghie";
+  const parts = l.evanghelieCite.split("; ");
+  return parts.length > 1 && l.evanghelieCite.length > 24 ? `${parts[0]} ș.u.` : l.evanghelieCite;
+}

@@ -6,15 +6,33 @@ import { pageMeta } from "@/lib/seo";
 import { AppNote, Breadcrumbs, PageHeader } from "@/components/chrome";
 import { Readings } from "@/components/lecturi";
 import { Section } from "@/components/section";
-import { addDays, capitalize, formatWithWeekday, iso, todayInRomania } from "@/lib/dates";
-import { lecturaOn } from "@/lib/lecturi";
+import { PageJsonLd } from "@/components/page-json-ld";
+import { addDays, capitalize, formatLong, formatWithWeekday, iso, todayInRomania } from "@/lib/dates";
+import { lecturaAnswer, lecturaOn, lecturaShort } from "@/lib/lecturi";
 
-export const metadata: Metadata = pageMeta({
-  title: "Evanghelia zilei și Apostolul de azi",
-  description:
-    "Evanghelia și Apostolul care se citesc azi la Sfânta Liturghie, după calendarul Bisericii Ortodoxe Române, cu textul integral din Biblia ediția Sfântului Sinod.",
-  path: "/evanghelia-zilei",
-});
+/**
+ * Today's reading, in the title and description. Search Console: this page
+ * gets the most clicks, from searches like "evanghelia zilei" and "evanghelia
+ * de azi"; a title that already names today's pericope answers them in the
+ * results. Cached for the day, like the page itself.
+ */
+async function todayMeta() {
+  "use cache";
+  cacheLife("today");
+  const today = todayInRomania();
+  const l = lecturaOn(today);
+  return {
+    title: l ? `Evanghelia zilei, ${formatLong(today, false)}: ${lecturaShort(l)}` : "Evanghelia zilei și Apostolul de azi",
+    description: l
+      ? `${lecturaAnswer(today, l)} Cu textul integral, după calendarul Bisericii Ortodoxe Române.`
+      : "Evanghelia și Apostolul care se citesc azi la Sfânta Liturghie, după calendarul Bisericii Ortodoxe Române.",
+  };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { title, description } = await todayMeta();
+  return pageMeta({ title, description, path: "/evanghelia-zilei" });
+}
 
 async function Today() {
   "use cache";
@@ -27,6 +45,17 @@ async function Today() {
   return (
     <>
       <Section id="azi" eyebrow={capitalize(formatWithWeekday(today, true))} title={lectura?.title ?? "Lecturile de azi"} rope={false}>
+        {lectura && (
+          <>
+            <PageJsonLd
+              path="/evanghelia-zilei"
+              name="Evanghelia zilei"
+              description={lecturaAnswer(today, lectura)}
+              date={iso(today)}
+            />
+            <p className="mb-6 max-w-[62ch] text-[18px] font-medium leading-relaxed text-ink">{lecturaAnswer(today, lectura)}</p>
+          </>
+        )}
         {lectura ? <Readings lectura={lectura} gospelFirst /> : <p>Pentru această zi nu avem încă lecturile.</p>}
       </Section>
       <Section id="urmeaza" eyebrow="În zilele următoare" title="Evanghelia zilelor următoare">
