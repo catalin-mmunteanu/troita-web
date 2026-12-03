@@ -35,6 +35,14 @@ const SPECIAL: Record<string, string> = {
   Anton: "Anton este forma obișnuită a numelui Antonie.",
   Dumitru: "Dumitru este forma românească a numelui Dimitrie.",
   Ion: "Ion este forma populară a numelui Ioan.",
+  Andra:
+    "Andra este o formă scurtă folosită și pentru Alexandra, și pentru Andreea, de aceea unii o serbează de Sfântul Alexandru (30 august), alții de Sfântul Apostol Andrei (30 noiembrie).",
+  Andrada:
+    "În calendarul ortodox nu există o Sfântă Andrada; după obicei, numele se serbează de Sfântul Apostol Andrei.",
+  Adriana: "Adriana este forma feminină a numelui Adrian.",
+  Daniela: "Daniela este forma feminină a numelui Daniel.",
+  Andreea: "Andreea este forma feminină a numelui Andrei.",
+  Alexandra: "Alexandra este forma feminină a numelui Alexandru.",
   Ileana: "Ileana este o formă românească veche a numelui Elena.",
   Ilinca: "Ilinca este o formă veche a numelui Elena; unii o leagă și de Ilie.",
   Sânziana:
@@ -104,7 +112,6 @@ const CELEBRATED_WITH: Record<string, string> = {
   Alexandru: "Alexei",
   Dimitrie: "Mița",
   Ecaterina: "Călin Călina",
-  Andrei: "Andrada",
   Nicolae: "Nichifor",
 };
 
