@@ -47,7 +47,7 @@ export const SITE = {
  * the EEA, and it loads together with the AdSense script: no code needed here.
  */
 export const ADS = {
-  client: null as string | null,
+  client: "ca-pub-2802694362975729" as string | null,
   slots: {
     inContent: null as string | null,
   },
