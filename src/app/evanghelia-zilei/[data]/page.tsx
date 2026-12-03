@@ -7,7 +7,8 @@ import { AppNote, Breadcrumbs, PageHeader } from "@/components/chrome";
 import { Readings } from "@/components/lecturi";
 import { Section } from "@/components/section";
 import { addDays, capitalize, formatLong, formatWithWeekday, fromIso, iso, monthSlug } from "@/lib/dates";
-import { LECTURI_DATES, lecturaOn } from "@/lib/lecturi";
+import { PageJsonLd } from "@/components/page-json-ld";
+import { LECTURI_DATES, lecturaAnswer, lecturaOn, lecturaShort } from "@/lib/lecturi";
 
 export function generateStaticParams() {
   return LECTURI_DATES.map((data) => ({ data }));
@@ -19,10 +20,8 @@ export async function generateMetadata({ params }: PageProps<"/evanghelia-zilei/
   if (!lectura) return {};
   const date = fromIso(data);
   return pageMeta({
-    title: `Evanghelia zilei ${formatLong(date)}`,
-    description: lectura.none
-      ? `${capitalize(formatWithWeekday(date, true))}: ${lectura.none}.`
-      : `Evanghelia (${lectura.evanghelieCite}) și Apostolul (${lectura.apostolCite}) de ${formatWithWeekday(date, true)}, cu textul integral.`,
+    title: lectura.none ? `Evanghelia zilei ${formatLong(date)}` : `Evanghelia zilei ${formatLong(date)}: ${lecturaShort(lectura)}`,
+    description: lectura.none ? lecturaAnswer(date, lectura) : `${lecturaAnswer(date, lectura)} Cu textul integral.`,
     path: `/evanghelia-zilei/${data}`,
   });
 }
@@ -39,10 +38,14 @@ export default async function EvangheliaPeZi({ params }: PageProps<"/evanghelia-
     <>
       <Breadcrumbs items={[{ href: "/", label: "Acasă" }, { href: "/evanghelia-zilei", label: "Evanghelia zilei" }, { label: formatLong(date) }]} />
       <PageHeader eyebrow={capitalize(formatWithWeekday(date, true))} title={lectura.title ?? "Apostolul și Evanghelia zilei"}>
-        {lectura.none
-          ? lectura.none + "."
-          : `Ev. ${lectura.evanghelieCite}${lectura.apostolCite ? ` · Ap. ${lectura.apostolCite}` : ""}`}
+        {lecturaAnswer(date, lectura)}
       </PageHeader>
+      <PageJsonLd
+        path={`/evanghelia-zilei/${data}`}
+        name={`Evanghelia zilei ${formatLong(date)}`}
+        description={lecturaAnswer(date, lectura)}
+        date={data}
+      />
       <Section id="lecturi" eyebrow="La Sfânta Liturghie" title="Lecturile zilei" rope={false}>
         <Readings lectura={lectura} />
         <nav aria-label="Alte zile" className="mt-8 flex flex-wrap justify-between gap-4 text-[16px]">
